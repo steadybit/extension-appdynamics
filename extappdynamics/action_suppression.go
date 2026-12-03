@@ -15,6 +15,7 @@ import (
 	extension_kit "github.com/steadybit/extension-kit"
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extutil"
+	"net/http"
 	"os"
 	"strconv"
 	"strings"
@@ -173,6 +174,15 @@ func ActionSuppressionStop(ctx context.Context, state *ActionSuppressionState, c
 
 	if err != nil {
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to delete action suppression in AppDynamics for Application ID %s.", state.ApplicationId), err))
+	}
+
+	if res.StatusCode() == http.StatusNotFound {
+		// Already gone (expired, removed by hand, or a retried stop): nothing left to undo.
+		return &action_kit_api.StopResult{
+			Messages: &action_kit_api.Messages{
+				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Action Suppression was already deleted. (Application ID %s, Action Suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
+			},
+		}, nil
 	}
 
 	if !res.IsSuccess() {

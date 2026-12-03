@@ -182,3 +182,23 @@ func TestActionSuppressionStopFailure(t *testing.T) {
 		t.Errorf("expected status code and body in error, got %q", err.Error())
 	}
 }
+
+func TestActionSuppressionStopAlreadyDeleted(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer ts.Close()
+
+	state := ActionSuppressionState{
+		ApplicationId:       "app-123",
+		ActionSuppressionId: new("123"),
+	}
+
+	res, err := ActionSuppressionStop(context.Background(), &state, resty.New().SetBaseURL(ts.URL))
+	if err != nil {
+		t.Fatalf("expected a 404 to count as already deleted, got %v", err)
+	}
+	if res == nil || res.Messages == nil || len(*res.Messages) != 1 || *(*res.Messages)[0].Level != actionapitest.Warn {
+		t.Fatalf("expected one warn message, got %+v", res)
+	}
+}
