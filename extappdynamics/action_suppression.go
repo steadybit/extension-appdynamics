@@ -177,7 +177,7 @@ func ActionSuppressionStop(ctx context.Context, state *ActionSuppressionState, c
 	}
 
 	if !res.IsSuccess() {
-		log.Err(err).Msgf("AppDynamics API responded with unexpected status code %d while deleting action suppression for Application ID %s. Full response: %v", res.StatusCode(), state.ApplicationId, res.String())
+		log.Error().Msgf("AppDynamics API responded with unexpected status code %d while deleting action suppression for Application ID %s. Full response: %v", res.StatusCode(), state.ApplicationId, res.String())
 	}
 
 	return &action_kit_api.StopResult{

@@ -267,7 +267,7 @@ func handlePostEvent(ctx context.Context, client *resty.Client, queryParameters 
 	}
 
 	if !res.IsSuccess() {
-		log.Err(err).Msgf("AppDynamics API responded with unexpected status code %d while posting events. Full response: %v", res.StatusCode(), res.String())
+		log.Error().Msgf("AppDynamics API responded with unexpected status code %d while posting events. Full response: %v", res.StatusCode(), res.String())
 	}
 }
 
