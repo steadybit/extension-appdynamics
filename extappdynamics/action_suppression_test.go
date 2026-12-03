@@ -161,3 +161,24 @@ func TestActionSuppressionStopSuccess(t *testing.T) {
 		t.Fatal("expected non-nil StopResult with messages")
 	}
 }
+
+func TestActionSuppressionStopFailure(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = w.Write([]byte("forbidden"))
+	}))
+	defer ts.Close()
+
+	state := ActionSuppressionState{
+		ApplicationId:       "app-123",
+		ActionSuppressionId: new("123"),
+	}
+
+	res, err := ActionSuppressionStop(context.Background(), &state, resty.New().SetBaseURL(ts.URL))
+	if err == nil {
+		t.Fatalf("expected error, got result %v", res)
+	}
+	if !strings.Contains(err.Error(), "403") || !strings.Contains(err.Error(), "forbidden") {
+		t.Errorf("expected status code and body in error, got %q", err.Error())
+	}
+}

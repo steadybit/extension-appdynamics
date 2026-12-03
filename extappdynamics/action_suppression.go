@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-appdynamics/config"
@@ -177,7 +176,7 @@ func ActionSuppressionStop(ctx context.Context, state *ActionSuppressionState, c
 	}
 
 	if !res.IsSuccess() {
-		log.Error().Msgf("AppDynamics API responded with unexpected status code %d while deleting action suppression for Application ID %s. Full response: %v", res.StatusCode(), state.ApplicationId, res.String())
+		return nil, new(extension_kit.ToError(fmt.Sprintf("AppDynamics API responded with unexpected status code %d while deleting action suppression %s for Application ID %s. Full response: %v", res.StatusCode(), *state.ActionSuppressionId, state.ApplicationId, strings.TrimSpace(res.String())), nil))
 	}
 
 	return &action_kit_api.StopResult{
