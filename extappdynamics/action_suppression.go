@@ -9,13 +9,13 @@ import (
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
-	"github.com/rs/zerolog/log"
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/steadybit/action-kit/go/action_kit_sdk"
 	"github.com/steadybit/extension-appdynamics/config"
 	extension_kit "github.com/steadybit/extension-kit"
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extutil"
+	"net/http"
 	"os"
 	"strconv"
 	"strings"
@@ -176,8 +176,17 @@ func ActionSuppressionStop(ctx context.Context, state *ActionSuppressionState, c
 		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to delete action suppression in AppDynamics for Application ID %s.", state.ApplicationId), err))
 	}
 
+	if res.StatusCode() == http.StatusNotFound {
+		// Already gone (expired, removed by hand, or a retried stop): nothing left to undo.
+		return &action_kit_api.StopResult{
+			Messages: &action_kit_api.Messages{
+				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Action Suppression was already deleted. (Application ID %s, Action Suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
+			},
+		}, nil
+	}
+
 	if !res.IsSuccess() {
-		log.Error().Msgf("AppDynamics API responded with unexpected status code %d while deleting action suppression for Application ID %s. Full response: %v", res.StatusCode(), state.ApplicationId, res.String())
+		return nil, new(extension_kit.ToError(fmt.Sprintf("AppDynamics API responded with unexpected status code %d while deleting action suppression %s for Application ID %s. Full response: %v", res.StatusCode(), *state.ActionSuppressionId, state.ApplicationId, strings.TrimSpace(res.String())), nil))
 	}
 
 	return &action_kit_api.StopResult{
