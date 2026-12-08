@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+## v1.1.30
 
+- chore(deps): bump alpine from 3.24 to 3.25
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): bump k8s.io/apimachinery from 0.37.2 to 0.37.3
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: fail the action suppression stop when the delete fails
+- chore: log failed AppDynamics API calls at error level
+- chore: stop passing the unused token to ghcr-cleanup (#104)
+- chore: treat an already deleted action suppression as stopped
 - fix: stopping a health rule suppression reports an error if the suppression can't be deleted; an already deleted one counts as stopped
 
 ## v1.1.29
