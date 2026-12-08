@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: stopping a health rule suppression reports an error if the suppression can't be deleted; an already deleted one counts as stopped
+
 ## v1.1.29
 
 - chore(deps): bump github.com/KimMachineGun/automemlimit
