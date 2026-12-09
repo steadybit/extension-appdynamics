@@ -107,8 +107,8 @@ func (d *applicationDiscovery) DescribeAttributes() []discovery_kit_api.Attribut
 		}, {
 			Attribute: AppAttribute + AppOrigin,
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Controller Url",
-				Other: "Controller Urls",
+				One:   "Controller URL",
+				Other: "Controller URLs",
 			},
 		},
 	}

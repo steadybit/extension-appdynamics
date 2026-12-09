@@ -58,7 +58,7 @@ func (d *healthRuleDiscovery) Describe() discovery_kit_api.DiscoveryDescription 
 func (d *healthRuleDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       applicationHealthRuleTargetType,
-		Label:    discovery_kit_api.PluralLabel{One: "AppDynamics Health Rule", Other: "AppDynamics Health Rules"},
+		Label:    discovery_kit_api.PluralLabel{One: "AppDynamics health rule", Other: "AppDynamics health rules"},
 		Category: new("monitoring"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(appDynamicsTargetIcon),
@@ -88,7 +88,7 @@ func (d *healthRuleDiscovery) DescribeAttributes() []discovery_kit_api.Attribute
 			Attribute: HealthRuleAttribute + ".name",
 			Label: discovery_kit_api.PluralLabel{
 				One:   "Health rule",
-				Other: "Halth rules",
+				Other: "Health rules",
 			},
 		}, {
 			Attribute: HealthRuleAttribute + ".id",
@@ -111,8 +111,8 @@ func (d *healthRuleDiscovery) DescribeAttributes() []discovery_kit_api.Attribute
 		}, {
 			Attribute: HealthRuleAttribute + AttributeAppID,
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Health rule application id",
-				Other: "Health rule application ids",
+				One:   "Health rule application ID",
+				Other: "Health rule application IDs",
 			},
 		}, {
 			Attribute: HealthRuleAttribute + AttributeAppName,
@@ -123,8 +123,8 @@ func (d *healthRuleDiscovery) DescribeAttributes() []discovery_kit_api.Attribute
 		}, {
 			Attribute: HealthRuleAttribute + AttributeOrigin,
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Health rule controller url",
-				Other: "Health rule controller urls",
+				One:   "Health rule controller URL",
+				Other: "Health rule controller URLs",
 			},
 		},
 	}

@@ -49,7 +49,7 @@ func (m *ActionSuppressionAction) NewEmptyState() ActionSuppressionState {
 func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.action-suppression", applicationTargetType),
-		Label:       "Create Action Suppression",
+		Label:       "Create action suppression",
 		Description: "Temporarily suspend the automatic trigger of actions and alerts by a policy in response to an event.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(appDynamicsTargetIcon),
@@ -59,7 +59,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "by application name",
+					Label: "By application name",
 					Query: "appdynamics.application.name=\"\"",
 				},
 			}),
@@ -78,8 +78,8 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "disableAgentReporting",
-				Label:        "Disable Agent Metric Reporting",
-				Description:  new("Should the Agents defined in the scope report any metric data during the time window?"),
+				Label:        "Disable agent metric reporting",
+				Description:  new("Should the agents defined in the scope report any metric data during the time window?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("false"),
 				Order:        new(2),

@@ -57,8 +57,8 @@ func (m *HealthRuleStateCheckAction) NewEmptyState() HealthRuleCheckState {
 func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", applicationHealthRuleTargetType),
-		Label:       "Health Rule Check",
-		Description: "Verify if an health rule is observing violations.",
+		Label:       "Health rule check",
+		Description: "Verify if a health rule is observing violations.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(appDynamicsTargetIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -66,7 +66,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "Health Rule name",
+					Label:       "Health rule name",
 					Description: new("Find health rule by name"),
 					Query:       "appdynamics.health-rule.name=\"\"",
 				},
@@ -88,7 +88,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			},
 			{
 				Name:        "violation",
-				Label:       "Expected State",
+				Label:       "Expected state",
 				Description: new("Does the health rule will observe some violations of critical or warning conditions?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Options: new([]action_kit_api.ParameterOption{
@@ -107,8 +107,8 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State Check Mode",
-				Description:  new("How often should the state be checked ?"),
+				Label:        "State check mode",
+				Description:  new("How often should the state be checked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(StateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
