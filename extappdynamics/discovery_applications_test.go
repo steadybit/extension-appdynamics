@@ -99,7 +99,7 @@ func TestApplicationDiscovery_DescribeTarget(t *testing.T) {
 		t.Errorf("unexpected Label: %+v", td.Label)
 	}
 	if td.Category == nil || *td.Category != "Monitoring" {
-		t.Errorf("expected Category=\"monitoring\", got %v", td.Category)
+		t.Errorf("expected Category=\"Monitoring\", got %v", td.Category)
 	}
 	if len(td.Table.Columns) != 5 {
 		t.Errorf("expected 5 table columns, got %d", len(td.Table.Columns))
