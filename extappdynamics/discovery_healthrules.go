@@ -59,7 +59,7 @@ func (d *healthRuleDiscovery) DescribeTarget() discovery_kit_api.TargetDescripti
 	return discovery_kit_api.TargetDescription{
 		Id:       applicationHealthRuleTargetType,
 		Label:    discovery_kit_api.PluralLabel{One: "AppDynamics health rule", Other: "AppDynamics health rules"},
-		Category: new("monitoring"),
+		Category: new("Monitoring"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(appDynamicsTargetIcon),
 		Table: discovery_kit_api.Table{

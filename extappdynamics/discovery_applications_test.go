@@ -98,7 +98,7 @@ func TestApplicationDiscovery_DescribeTarget(t *testing.T) {
 	if td.Label.One != "AppDynamics application" || td.Label.Other != "AppDynamics applications" {
 		t.Errorf("unexpected Label: %+v", td.Label)
 	}
-	if td.Category == nil || *td.Category != "monitoring" {
+	if td.Category == nil || *td.Category != "Monitoring" {
 		t.Errorf("expected Category=\"monitoring\", got %v", td.Category)
 	}
 	if len(td.Table.Columns) != 5 {

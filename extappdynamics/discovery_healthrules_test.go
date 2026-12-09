@@ -88,7 +88,7 @@ func TestHealthRuleDiscovery_DescribeTarget(t *testing.T) {
 	assert.Equal(t, "AppDynamics health rule", td.Label.One)
 	assert.Equal(t, "AppDynamics health rules", td.Label.Other)
 	assert.NotNil(t, td.Category)
-	assert.Equal(t, "monitoring", *td.Category)
+	assert.Equal(t, "Monitoring", *td.Category)
 	// should list exactly 5 columns
 	assert.Len(t, td.Table.Columns, 7)
 	// first column should be the rule name
