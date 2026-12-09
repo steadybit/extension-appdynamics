@@ -49,7 +49,7 @@ func (m *ActionSuppressionAction) NewEmptyState() ActionSuppressionState {
 func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.action-suppression", applicationTargetType),
-		Label:       "Create Action Suppression",
+		Label:       "Create action suppression",
 		Description: "Temporarily suspend the automatic trigger of actions and alerts by a policy in response to an event.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(appDynamicsTargetIcon),
@@ -59,7 +59,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "by application name",
+					Label: "By application name",
 					Query: "appdynamics.application.name=\"\"",
 				},
 			}),
@@ -78,8 +78,8 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "disableAgentReporting",
-				Label:        "Disable Agent Metric Reporting",
-				Description:  new("Should the Agents defined in the scope report any metric data during the time window?"),
+				Label:        "Disable agent metric reporting",
+				Description:  new("Should the agents defined in the scope report any metric data during the time window?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("false"),
 				Order:        new(2),
@@ -93,7 +93,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 func (m *ActionSuppressionAction) Prepare(_ context.Context, state *ActionSuppressionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	applicationID := request.Target.Attributes["appdynamics.application.id"]
 	if len(applicationID) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'appdynamics.application.id' tag.", nil)
+		return nil, extension_kit.ToError("Target is missing the 'appdynamics.application.id' tag", nil)
 	}
 
 	duration := request.Config["duration"].(float64)
@@ -120,7 +120,7 @@ func ActionSuppressionStart(ctx context.Context, state *ActionSuppressionState, 
 	if config.Config.ActionSuppressionTimezone == "" {
 		tz, err := GetLocalTimezone()
 		if err != nil {
-			return nil, new(extension_kit.ToError("Failed to get current timezone.", err))
+			return nil, new(extension_kit.ToError("Failed to get current timezone", err))
 		}
 		timezone = tz
 	} else {
@@ -147,18 +147,18 @@ func ActionSuppressionStart(ctx context.Context, state *ActionSuppressionState, 
 	// resty returns a nil/empty response when err != nil, so res.String() is only safe to
 	// read on the !IsSuccess() path below where err is nil and res is guaranteed non-nil.
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to create action suppression in AppDynamics for Application ID %s.", state.ApplicationId), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to create action suppression in AppDynamics for application ID %s", state.ApplicationId), err))
 	}
 
 	if !res.IsSuccess() {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("AppDynamics API responded with unexpected status code %d while creating action suppression for Application ID %s. Full response: %v", res.StatusCode(), state.ApplicationId, res.String()), nil))
+		return nil, new(extension_kit.ExtensionError{Title: fmt.Sprintf("AppDynamics API responded with unexpected status code %d while creating action suppression for application ID %s", res.StatusCode(), state.ApplicationId), Detail: new(fmt.Sprintf("Full response: %v", res.String()))})
 	}
 
 	state.ActionSuppressionId = new(strconv.Itoa(actionSuppressionResponse.ID))
 
 	return &action_kit_api.StartResult{
 		Messages: &action_kit_api.Messages{
-			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Action Suppression started. (application ID %s, Action Suppression ID %d)", state.ApplicationId, actionSuppressionResponse.ID)},
+			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Action suppression started. (Application ID %s, action suppression ID %d)", state.ApplicationId, actionSuppressionResponse.ID)},
 		},
 	}, nil
 }
@@ -173,25 +173,25 @@ func ActionSuppressionStop(ctx context.Context, state *ActionSuppressionState, c
 		Delete("/controller/alerting/rest/v1/applications/" + state.ApplicationId + "/action-suppressions/" + *state.ActionSuppressionId)
 
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to delete action suppression in AppDynamics for Application ID %s.", state.ApplicationId), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to delete action suppression in AppDynamics for application ID %s", state.ApplicationId), err))
 	}
 
 	if res.StatusCode() == http.StatusNotFound {
 		// Already gone (expired, removed by hand, or a retried stop): nothing left to undo.
 		return &action_kit_api.StopResult{
 			Messages: &action_kit_api.Messages{
-				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Action Suppression was already deleted. (Application ID %s, Action Suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
+				action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Warn), Message: fmt.Sprintf("Action suppression was already deleted. (Application ID %s, action suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
 			},
 		}, nil
 	}
 
 	if !res.IsSuccess() {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("AppDynamics API responded with unexpected status code %d while deleting action suppression %s for Application ID %s. Full response: %v", res.StatusCode(), *state.ActionSuppressionId, state.ApplicationId, strings.TrimSpace(res.String())), nil))
+		return nil, new(extension_kit.ExtensionError{Title: fmt.Sprintf("AppDynamics API responded with unexpected status code %d while deleting action suppression %s for application ID %s", res.StatusCode(), *state.ActionSuppressionId, state.ApplicationId), Detail: new(fmt.Sprintf("Full response: %v", strings.TrimSpace(res.String())))})
 	}
 
 	return &action_kit_api.StopResult{
 		Messages: &action_kit_api.Messages{
-			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Action Suppression Deleted. (Application ID %s, Action Suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
+			action_kit_api.Message{Level: extutil.Ptr(action_kit_api.Info), Message: fmt.Sprintf("Action suppression deleted. (Application ID %s, action suppression ID %s)", state.ApplicationId, *state.ActionSuppressionId)},
 		},
 	}, nil
 }

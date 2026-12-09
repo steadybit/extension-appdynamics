@@ -57,7 +57,7 @@ func (d *applicationDiscovery) DescribeTarget() discovery_kit_api.TargetDescript
 	return discovery_kit_api.TargetDescription{
 		Id:       applicationTargetType,
 		Label:    discovery_kit_api.PluralLabel{One: "AppDynamics application", Other: "AppDynamics applications"},
-		Category: new("monitoring"),
+		Category: new("Monitoring"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(appDynamicsTargetIcon),
 		Table: discovery_kit_api.Table{
@@ -107,8 +107,8 @@ func (d *applicationDiscovery) DescribeAttributes() []discovery_kit_api.Attribut
 		}, {
 			Attribute: AppAttribute + AppOrigin,
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Controller Url",
-				Other: "Controller Urls",
+				One:   "Controller URL",
+				Other: "Controller URLs",
 			},
 		},
 	}

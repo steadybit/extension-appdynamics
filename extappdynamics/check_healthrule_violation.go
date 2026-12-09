@@ -57,8 +57,8 @@ func (m *HealthRuleStateCheckAction) NewEmptyState() HealthRuleCheckState {
 func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", applicationHealthRuleTargetType),
-		Label:       "Health Rule Check",
-		Description: "Verify if an health rule is observing violations.",
+		Label:       "Health rule check",
+		Description: "Verify if a health rule is observing violations.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(appDynamicsTargetIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -66,7 +66,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "Health Rule name",
+					Label:       "Health rule name",
 					Description: new("Find health rule by name"),
 					Query:       "appdynamics.health-rule.name=\"\"",
 				},
@@ -88,7 +88,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			},
 			{
 				Name:        "violation",
-				Label:       "Expected State",
+				Label:       "Expected state",
 				Description: new("Does the health rule will observe some violations of critical or warning conditions?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Options: new([]action_kit_api.ParameterOption{
@@ -107,8 +107,8 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State Check Mode",
-				Description:  new("How often should the state be checked ?"),
+				Label:        "State check mode",
+				Description:  new("How often should the state be checked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(StateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -137,7 +137,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "AppDynamics Health Rule State",
+				Title: "AppDynamics health rule state",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: HealthRuleAttribute + ".id",
 				},
@@ -168,7 +168,7 @@ func (m *HealthRuleStateCheckAction) Prepare(_ context.Context, state *HealthRul
 	now := time.Now()
 	HealthRuleId := request.Target.Attributes[HealthRuleAttribute+".id"]
 	if len(HealthRuleId) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.id' attribute.", nil))
+		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.id' attribute", nil))
 	}
 	state.HealthRuleId = HealthRuleId[0]
 
@@ -187,11 +187,11 @@ func (m *HealthRuleStateCheckAction) Prepare(_ context.Context, state *HealthRul
 
 	healthRuleName := request.Target.Attributes["appdynamics.health-rule.name"]
 	if len(healthRuleName) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.name' attribute.", nil))
+		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.name' attribute", nil))
 	}
 	healthRuleApplication := request.Target.Attributes["appdynamics.health-rule.application.id"]
 	if len(healthRuleApplication) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.application.id' attribute.", nil))
+		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.application.id' attribute", nil))
 	}
 
 	// Default to failing early to preserve the previous behavior for experiments that don't set this parameter.
@@ -242,11 +242,11 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 		Get(uri)
 
 	if err != nil {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve health rules from AppDynamics for Application ID %s.", state.HealthRuleApplication), err))
+		return nil, new(extension_kit.ToError(fmt.Sprintf("Failed to retrieve health rules from AppDynamics for application ID %s", state.HealthRuleApplication), err))
 	}
 
 	if !res.IsSuccess() {
-		return nil, new(extension_kit.ToError(fmt.Sprintf("AppDynamics API responded with unexpected status code %d while retrieving health rule violations for Application ID %s. Full response: %v", res.StatusCode(), state.HealthRuleApplication, res.String()), nil))
+		return nil, new(extension_kit.ExtensionError{Title: fmt.Sprintf("AppDynamics API responded with unexpected status code %d while retrieving health rule violations for application ID %s", res.StatusCode(), state.HealthRuleApplication), Detail: new(fmt.Sprintf("Full response: %v", res.String()))})
 	}
 
 	var checkError *action_kit_api.ActionKitError
@@ -257,7 +257,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 			if state.FailEarly {
 				// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("HealthRule '%s' has violations '%t' whereas 'Violations Expected: %t'.",
+					Title: fmt.Sprintf("Health rule '%s' has violations '%t' whereas 'Violations expected: %t'",
 						state.HealthRuleName,
 						healthRuleHasViolations,
 						state.IsViolationExpected),
@@ -267,7 +267,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 				// Keep collecting events and remember the deviation to report it at the end of the
 				// step (past tense - the state may have recovered by the time this is reported).
 				state.DeviationSeen = true
-				state.DeviationTitle = fmt.Sprintf("HealthRule '%s' had violations '%t' whereas 'Violations Expected: %t'.",
+				state.DeviationTitle = fmt.Sprintf("Health rule '%s' had violations '%t' whereas 'Violations expected: %t'",
 					state.HealthRuleName,
 					healthRuleHasViolations,
 					state.IsViolationExpected)
@@ -285,7 +285,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 		}
 		if completed && !state.StateCheckSuccess {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("HealthRule '%s' has violations '%t' whereas 'Violations Expected: %t' was expected once.",
+				Title: fmt.Sprintf("Health rule '%s' has violations '%t' whereas 'Violations expected: %t' was expected once",
 					state.HealthRuleName,
 					healthRuleHasViolations,
 					state.IsViolationExpected),
