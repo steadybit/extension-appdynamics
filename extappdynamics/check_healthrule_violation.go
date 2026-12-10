@@ -89,7 +89,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			{
 				Name:        "violation",
 				Label:       "Expected state",
-				Description: new("Does the health rule will observe some violations of critical or warning conditions?"),
+				Description: new("Should the health rule have violations of critical or warning conditions?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: wording of the health rule check's expected-violations description
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.1.30
