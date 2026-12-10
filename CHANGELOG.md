@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: texts quote values and labels with double quotes instead of single quotes
 - fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Table name")
 - fix: the check mode parameter is called "Check mode", like in the other checks
 - fix: wording of the health rule check's expected-violations description
