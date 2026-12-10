@@ -59,7 +59,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "By application name",
+					Label: "Application name",
 					Query: "appdynamics.application.name=\"\"",
 				},
 			}),
