@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- fix: texts quote values and labels with double quotes instead of single quotes
+- fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Application name")
+- fix: the check mode parameter is called "Check mode", like in the other checks
+- fix: wording of the health rule check's expected-violations description
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.1.30

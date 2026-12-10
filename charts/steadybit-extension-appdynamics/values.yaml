@@ -2,7 +2,7 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 appdynamics:
-  # appdynamics.accessToken -- DEPRECATED - please use apiClientName, apiClientSecret and accountName instead
+  # appdynamics.accessToken -- DEPRECATED - use apiClientName, apiClientSecret and accountName instead
   accessToken: ""
   # appdynamics.apiBaseUrl -- The base url for AppDynamics API Calls, for example `https://XXXXXXXXX.saas.appdynamics.com`
   apiBaseUrl: ""

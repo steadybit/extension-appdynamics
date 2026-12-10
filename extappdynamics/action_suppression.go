@@ -59,7 +59,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 			QuantityRestriction: extutil.Ptr(action_kit_api.QuantityRestrictionAll),
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "By application name",
+					Label: "Application name",
 					Query: "appdynamics.application.name=\"\"",
 				},
 			}),
@@ -93,7 +93,7 @@ func (m *ActionSuppressionAction) Describe() action_kit_api.ActionDescription {
 func (m *ActionSuppressionAction) Prepare(_ context.Context, state *ActionSuppressionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	applicationID := request.Target.Attributes["appdynamics.application.id"]
 	if len(applicationID) == 0 {
-		return nil, extension_kit.ToError("Target is missing the 'appdynamics.application.id' tag", nil)
+		return nil, extension_kit.ToError("Target is missing the \"appdynamics.application.id\" tag", nil)
 	}
 
 	duration := request.Config["duration"].(float64)

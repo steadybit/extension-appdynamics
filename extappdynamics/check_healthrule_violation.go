@@ -89,7 +89,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			{
 				Name:        "violation",
 				Label:       "Expected state",
-				Description: new("Does the health rule will observe some violations of critical or warning conditions?"),
+				Description: new("Should the health rule have violations of critical or warning conditions?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
@@ -107,8 +107,8 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State check mode",
-				Description:  new("How often should the state be checked?"),
+				Label:        "Check mode",
+				Description:  new("Should the step succeed if the expected state is observed at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(StateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -127,7 +127,7 @@ func (m *HealthRuleStateCheckAction) Describe() action_kit_api.ActionDescription
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.Boolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -168,7 +168,7 @@ func (m *HealthRuleStateCheckAction) Prepare(_ context.Context, state *HealthRul
 	now := time.Now()
 	HealthRuleId := request.Target.Attributes[HealthRuleAttribute+".id"]
 	if len(HealthRuleId) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.id' attribute", nil))
+		return nil, new(extension_kit.ToError("Target is missing the \"appdynamics.health-rule.id\" attribute", nil))
 	}
 	state.HealthRuleId = HealthRuleId[0]
 
@@ -187,11 +187,11 @@ func (m *HealthRuleStateCheckAction) Prepare(_ context.Context, state *HealthRul
 
 	healthRuleName := request.Target.Attributes["appdynamics.health-rule.name"]
 	if len(healthRuleName) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.name' attribute", nil))
+		return nil, new(extension_kit.ToError("Target is missing the \"appdynamics.health-rule.name\" attribute", nil))
 	}
 	healthRuleApplication := request.Target.Attributes["appdynamics.health-rule.application.id"]
 	if len(healthRuleApplication) == 0 {
-		return nil, new(extension_kit.ToError("Target is missing the 'appdynamics.health-rule.application.id' attribute", nil))
+		return nil, new(extension_kit.ToError("Target is missing the \"appdynamics.health-rule.application.id\" attribute", nil))
 	}
 
 	// Default to failing early to preserve the previous behavior for experiments that don't set this parameter.
@@ -257,7 +257,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 			if state.FailEarly {
 				// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("Health rule '%s' has violations '%t' whereas 'Violations expected: %t'",
+					Title: fmt.Sprintf("Health rule \"%s\" has violations \"%t\" whereas \"Violations expected: %t\"",
 						state.HealthRuleName,
 						healthRuleHasViolations,
 						state.IsViolationExpected),
@@ -267,7 +267,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 				// Keep collecting events and remember the deviation to report it at the end of the
 				// step (past tense - the state may have recovered by the time this is reported).
 				state.DeviationSeen = true
-				state.DeviationTitle = fmt.Sprintf("Health rule '%s' had violations '%t' whereas 'Violations expected: %t'",
+				state.DeviationTitle = fmt.Sprintf("Health rule \"%s\" had violations \"%t\" whereas \"Violations expected: %t\"",
 					state.HealthRuleName,
 					healthRuleHasViolations,
 					state.IsViolationExpected)
@@ -285,7 +285,7 @@ func HealthRuleCheckStatus(ctx context.Context, state *HealthRuleCheckState, cli
 		}
 		if completed && !state.StateCheckSuccess {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("Health rule '%s' has violations '%t' whereas 'Violations expected: %t' was expected once",
+				Title: fmt.Sprintf("Health rule \"%s\" has violations \"%t\" whereas \"Violations expected: %t\" was expected once",
 					state.HealthRuleName,
 					healthRuleHasViolations,
 					state.IsViolationExpected),
