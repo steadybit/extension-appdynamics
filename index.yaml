@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.1.33
+    created: "2026-12-28T16:00:55.116804417Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit AppDynamics extension Helm chart for Kubernetes.
+    digest: 94e8d0689bd5a708c9950d3eee540ef01b1b6d3304c9257987da23e7b8f64aec
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-appdynamics
+    sources:
+    - https://github.com/steadybit/extension-appdynamics
+    urls:
+    - https://github.com/steadybit/extension-appdynamics/releases/download/steadybit-extension-appdynamics-1.2.50/steadybit-extension-appdynamics-1.2.50.tgz
+    version: 1.2.50
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.1.33
     created: "2026-12-28T06:29:14.198969178Z"
     dependencies:
     - name: extensionlib
@@ -1543,4 +1569,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-appdynamics/releases/download/steadybit-extension-appdynamics-1.0.32/steadybit-extension-appdynamics-1.0.32.tgz
     version: 1.0.32
-generated: "2026-12-28T06:29:14.199071775Z"
+generated: "2026-12-28T16:00:55.116935522Z"
